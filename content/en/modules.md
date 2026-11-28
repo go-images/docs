@@ -5,7 +5,7 @@ weight: 20
 
 # Modules {#modules}
 
-The **7 modules** of `go-images`. Each links to its source and to its generated
+The **9 modules** of `go-images`. Each links to its source and to its generated
 API reference.
 
 | Module | What it is | Reference |
@@ -17,6 +17,8 @@ API reference.
 | [`jpeg`](https://github.com/go-images/jpeg) | a fork of Go's `image/jpeg` that upsamples a four-component JPEG's chroma the way libjpeg does | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg) |
 | [`gif`](https://github.com/go-images/gif) | a fork of Go's `image/gif`, with the same `DecodePartial` as `png` | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/gif) |
 | [`jpeg2000`](https://github.com/go-images/jpeg2000) | a pure-Go JPEG 2000 codec, forked from ajroetker/go-jpeg2000: CMYK read as ink, tiled encodes fixed | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg2000) |
+| [`heif`](https://github.com/go-images/heif) | HEIC and HEIF stills for `image.Decode`, in pure Go | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/heif) |
+| [`ocr`](https://github.com/go-images/ocr) | a reader for Tesseract LSTM models: one line of text, greedy decode; see [OCR]({{< relref "ocr.md" >}}) | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
 
 ## images/ops: pixels without codecs {#images-ops-pixels-without-codecs}
 
