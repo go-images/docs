@@ -5,7 +5,7 @@ weight: 20
 
 # 모듈 {#modules}
 
-`go-images`의 **7개 모듈**입니다. 각 모듈은 소스와 생성된 API 레퍼런스로 연결됩니다.
+`go-images`의 **9개 모듈**입니다. 각 모듈은 소스와 생성된 API 레퍼런스로 연결됩니다.
 
 | 모듈 | 설명 | 레퍼런스 |
 | --- | --- | --- |
@@ -16,6 +16,8 @@ weight: 20
 | [`jpeg`](https://github.com/go-images/jpeg) | Go의 `image/jpeg` 포크로, 4성분 JPEG의 색차(chroma)를 libjpeg와 같은 방식으로 업샘플링합니다 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg) |
 | [`gif`](https://github.com/go-images/gif) | Go의 `image/gif` 포크로, `png`와 같은 `DecodePartial`을 제공합니다 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/gif) |
 | [`jpeg2000`](https://github.com/go-images/jpeg2000) | ajroetker/go-jpeg2000에서 포크한 순수 Go JPEG 2000 코덱: CMYK를 잉크로 읽고, 타일 방식 인코딩을 수정했습니다 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg2000) |
+| [`heif`](https://github.com/go-images/heif) | HEIC와 HEIF 정지 이미지를 순수 Go로 `image.Decode`에서 읽을 수 있게 합니다 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/heif) |
+| [`ocr`](https://github.com/go-images/ocr) | Tesseract LSTM 모델 리더: 한 줄의 텍스트를 탐욕적 디코딩으로 인식합니다. [OCR]({{< relref "ocr.md" >}}) 참고 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
 
 ## images/ops: 코덱 없는 픽셀 연산 {#images-ops-pixels-without-codecs}
 
