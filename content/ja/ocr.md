@@ -3,29 +3,60 @@ title: "OCR"
 weight: 25
 ---
 
-# ocr: 1 行のテキストを読む {#ocr-reading-a-line-of-text}
+# ocr: ページのテキストを読む {#ocr-reading-a-page-of-text}
 
-[`go-images/ocr`](https://github.com/go-images/ocr) は、Tesseract の LSTM モデルを読み込む純粋な Go (CGO=0) の実装です。`.traineddata` ファイルを解析し、C ライブラリも辞書も使わずに **1 行** のテキストを認識します。
+[`go-images/ocr`](https://github.com/go-images/ocr) は、Tesseract の LSTM モデルを読み込む純粋な Go (CGO=0) の実装です。`.traineddata` ファイルを解析し、**ページ** を読みます。段と行を見つけ、各行を認識し、単語とその境界ボックスを Go の値または hOCR として返します。C ライブラリも辞書も使いません。
 
-## 動作するもの (v0.1.0) {#what-works}
+## 動作するもの (v0.2.0) {#what-works}
 
-- 1 行の認識です。`tesseract --psm 7` に相当し、デコードは貪欲 CTC です。
-- 英語の `tessdata_fast` (int8) と `tessdata_best` (float) の両モデルに対応します。受け付ける最大の行幅 (65 536 ピクセル) では、`tessdata_best` が演算予算の **27 %**、メモリ予算の 19 % を使い、`tessdata_fast` は 9 % と 17 % です。
-- 入力は上限で縛られています。モデルが宣言するすべての寸法は乗算の前に検査され、実行のコストは何も確保する前に見積もられ、予算は設定できます (`lstm.NewWithLimits`、`lstm.Limits`)。モデルのパーサはファジングされています。
-- `tessdata_fast` で tesseract 5.5.4 と比較した結果、記録した 10 行のうち 9 行が一致し、323 文字に対する編集距離は 1 です (貪欲デコードと Tesseract のビームサーチの差です)。
+- **ページレイアウト** (`layout`): 大津の二値化、傾きの測定と補正、連結成分、サイズフィルタ、ランレングス平滑化と X-Y カットにより、1 段または 2 段のページを順に読みます。ページセグメンテーションモードは 3 (段)、6 (1 ブロック)、7 (1 行) です。傾きを測るにはインクが少なすぎるページはそのままにし、インクを失う回転は行いません。
+- **単語**: 境界ボックス、ベースライン、信頼度つきです。`ocr.Recognize` で取得するか、`ocr.WriteHOCR` や `ocrpage --hocr` で hOCR として出力します。
+- **ビームサーチ**: recoder のコード空間上で行います (`lstm.DecodeBeam`)。記録した 10 行すべてが `tesseract --psm 7` と一致します。
+- 英語の `tessdata_fast` (int8) と `tessdata_best` (float) の両モデルに対応します。
+- **入力の上限**: ページサイズの上限に加え、成分、行、カット、単語、ネットワークの列、ビームのステップに上限があり、超えるとすべて拒否されます (`ErrLimit`)。`context` は各行の前に確認され、`ocrpage` は `--timeout` (既定 3 分) で停止します。パーサ、レイアウト、ページ処理はファジングされています。
 
 ```sh
-go run github.com/go-images/ocr/cmd/ocrline@v0.1.0 line.png
+go run github.com/go-images/ocr/cmd/ocrpage@v0.2.0 page.png
+go run github.com/go-images/ocr/cmd/ocrpage@v0.2.0 --hocr --psm 6 page.png
 ```
 
 ```go
 m, err := traineddata.Parse(data)   // .traineddata ファイル
-r, err := lstm.New(m)
-text, err := r.Recognize(img)       // 1 行のテキスト
+rec, err := lstm.New(m)
+page, err := ocr.Recognize(ctx, rec, img, ocr.Options{PSM: ocr.PSMAuto})
+for _, w := range page.Words {
+	fmt.Println(w.Text, w.Box, w.Conf)
+}
 ```
+
+## 上限と予算 {#limits-and-budgets}
+
+| 上限 | 既定値 | 設定場所 |
+|---|---|---|
+| ページサイズ | 64 メガピクセル (**js/wasm では 16**) | `layout.Limits.MaxPixels` |
+| 連結成分 | 262 144 | `layout.Limits.MaxComponents` |
+| 行 | 4 096 | `layout.Limits.MaxLines` |
+| X-Y カット | 1 024 | `layout.Limits.MaxCuts` |
+| レイアウトの作業メモリ | 1 ピクセルあたり 2.77 バイト | 実測、下記参照 |
+| `ocrpage` の実行時間 | 3 分 | `--timeout` (`0` で無制限) |
+
+レイアウトはグレーで、1 ピクセル 1 バイトで動作します。ページ、インクマスク、平滑化マスクです。大津のしきい値はグレーのページからその場で読み取ります (`images.OtsuThresholdGray`)。そのため 1 ピクセル 4 バイトの RGBA コピーは作られません。最悪の場合である傾いたページで、入力を除いたヒープのピークは 1 ピクセルあたり 2.77 バイト (コピーがあったときは 6.00) で、既定の 64 メガピクセルでは 177 MiB です。32 ビット (`GOARCH=386`) と `GOOS=js GOARCH=wasm` は CI でビルドと vet を行っています。
+
+## 精度 {#accuracy}
+
+行単位では、tesseract 5.5.4 の `tessdata_fast` に対して、記録した 10 行のうち 10 行が一致します。ページ単位では、**合成** ページ 5 枚 (Go Regular、1 段と 2 段、1 枚は 1.5 度傾斜) を、ページに書かれたテキストに対して評価し、`tesseract --psm 3` と並べています。
+
+| ページ | 本実装 CER | tesseract CER |
+|---|---:|---:|
+| prose1 | 0.00 % | 0.00 % |
+| invoice1 | 0.69 % | 0.35 % |
+| paragraphs | 0.00 % | 0.00 % |
+| columns2 | 0.00 % | 42.89 % |
+| skew2 | 0.22 % | 0.00 % |
+
+ページは生成された綺麗なもので、スキャンではありません。**実際のスキャンとの比較はまだ行っておらず**、tesseract との速度比較もまだです。tesseract の `columns2` の値は、そのページの 2 段を読み順で混ぜてしまうためであり、認識器の誤りではありません。
 
 ## まだ動作しないもの {#what-does-not-work-yet}
 
-- **ページレイアウト解析**: 画像は 1 行として扱います。ページは呼び出し側で行に切り出す必要があります。
-- **ビームサーチと辞書**: デコードは貪欲法で、上記の 1 文字の差はここから来ています。
-- **PDF のテキストレイヤー**: 検索可能な PDF の出力はまだありません。スキャンした PDF の OCR には、先にレイアウトとテキストレイヤーが必要です。
+- **PDF パイプライン**: PDF リーダー、テキストレイヤー、検索可能な PDF の出力がまだなく、スキャンした PDF を端から端まで読むことはできません。
+- 表、混在スクリプト、縦書き、3 段以上のページを段として読むこと、辞書 (ビームサーチのみで単語リストなし) には未対応です。
