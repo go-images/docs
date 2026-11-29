@@ -17,7 +17,7 @@ weight: 20
 | [`gif`](https://github.com/go-images/gif) | Go の `image/gif` のフォークで、`png` と同じ `DecodePartial` を備えます | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/gif) |
 | [`jpeg2000`](https://github.com/go-images/jpeg2000) | ajroetker/go-jpeg2000 をフォークした、純粋な Go の JPEG 2000 コーデックです。CMYK をインクとして読み込み、タイル分割エンコードを修正しています | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg2000) |
 | [`heif`](https://github.com/go-images/heif) | HEIC と HEIF の静止画を、純粋な Go で `image.Decode` から読み込めるようにします | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/heif) |
-| [`ocr`](https://github.com/go-images/ocr) | Tesseract LSTM モデルのリーダーです。1 行のテキストを貪欲デコードで認識します。[OCR]({{< relref "ocr.md" >}}) を参照してください | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
+| [`ocr`](https://github.com/go-images/ocr) | Tesseract LSTM モデルのリーダーです。ページのテキストを順に見つけ、単語または hOCR として認識します。[OCR]({{< relref "ocr.md" >}}) を参照してください | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
 
 ## images/ops: コーデックなしのピクセル演算 {#images-ops-pixels-without-codecs}
 

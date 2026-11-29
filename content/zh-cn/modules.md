@@ -18,7 +18,7 @@ API 参考文档。
 | [`gif`](https://github.com/go-images/gif) | Go `image/gif` 的分支，提供与 `png` 相同的 `DecodePartial` | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/gif) |
 | [`jpeg2000`](https://github.com/go-images/jpeg2000) | 纯 Go 的 JPEG 2000 编解码器，派生自 ajroetker/go-jpeg2000：CMYK 按油墨读取，并修复了分块编码 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg2000) |
 | [`heif`](https://github.com/go-images/heif) | 纯 Go 实现，让 `image.Decode` 能读取 HEIC 和 HEIF 静态图像 | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/heif) |
-| [`ocr`](https://github.com/go-images/ocr) | Tesseract LSTM 模型读取器：用贪心解码识别一行文字；参见 [OCR]({{< relref "ocr.md" >}}) | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
+| [`ocr`](https://github.com/go-images/ocr) | Tesseract LSTM 模型读取器：按顺序找出并识别整页文字，输出单词或 hOCR；参见 [OCR]({{< relref "ocr.md" >}}) | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
 
 ## images/ops：不含编解码器的像素运算 {#images-ops-pixels-without-codecs}
 

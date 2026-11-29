@@ -18,7 +18,7 @@ API reference.
 | [`gif`](https://github.com/go-images/gif) | a fork of Go's `image/gif`, with the same `DecodePartial` as `png` | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/gif) |
 | [`jpeg2000`](https://github.com/go-images/jpeg2000) | a pure-Go JPEG 2000 codec, forked from ajroetker/go-jpeg2000: CMYK read as ink, tiled encodes fixed | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/jpeg2000) |
 | [`heif`](https://github.com/go-images/heif) | HEIC and HEIF stills for `image.Decode`, in pure Go | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/heif) |
-| [`ocr`](https://github.com/go-images/ocr) | a reader for Tesseract LSTM models: one line of text, greedy decode; see [OCR]({{< relref "ocr.md" >}}) | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
+| [`ocr`](https://github.com/go-images/ocr) | a reader for Tesseract LSTM models: a page of text, found and read in order, as words or hOCR; see [OCR]({{< relref "ocr.md" >}}) | [pkg.go.dev](https://pkg.go.dev/github.com/go-images/ocr) |
 
 ## images/ops: pixels without codecs {#images-ops-pixels-without-codecs}
 
