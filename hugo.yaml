@@ -136,8 +136,6 @@ params:
     enable: true
     displayCopyright: false
     displayPoweredBy: false
-  page:
-    width: normal
   editURL:
     enable: true
     base: "https://github.com/go-images/docs/edit/main/content"
